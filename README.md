@@ -100,6 +100,13 @@ Commands may be argument arrays (safer, cross-platform) or shell strings. Checks
 run after the agent even if its process exits non-zero, because the repository
 state—not the agent's confidence—is the useful evidence.
 
+In an array, keep `"{{workspace}}"` as one argument even when the path contains
+spaces. RepoRace passes it directly to the executable; do not add shell quotes
+inside the argument. String commands use the platform shell, so quote paths
+there and use syntax for that shell. On Windows, a `.cmd` wrapper needs a shell;
+use a native executable for shell-free arrays. Displayed commands are for
+reading, not shell escaping.
+
 After setup, RepoRace initializes a private Git baseline in each workspace. This
 gives agents normal Git context and lets RepoRace capture every tracked or new
 non-ignored change as a patch. Your source repository and its history remain
